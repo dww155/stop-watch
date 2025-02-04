@@ -66,7 +66,7 @@
     <div id="container">
         <div class="note">
             <h3>
-                click to stop;
+                click to start/stop
             </h3>
             <h3>
                 double click to reset
@@ -119,10 +119,7 @@
         hourBox.innerHTML = Math.floor(tmp).toString().padStart(2,'0');
     }
 
-    let ascClock = setInterval(() => {
-        ++ms;
-        renderClock();
-    }, 10)
+    let ascClock
 
     document.addEventListener("click", () => {
         if (running) {

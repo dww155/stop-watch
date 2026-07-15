@@ -1,32 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
-        *{
+        * {
             box-sizing: border-box;
             margin: 0;
         }
 
-        :root{
+        :root {
             --color-neon-cyan: #00FFFF;
             --color-neon-red: #FF073A;
             --color-neon-green: #39FF14;
             --color-neon-yellow: #FFFF33;
         }
 
-        body{
+        body {
             background-color: #111;
         }
 
-        #container{
+        #container {
             height: 100vh;
             display: flex;
             user-select: none;
         }
-        #clockbox{
+
+        #clockbox {
             margin: auto;
             background-color: #333;
             border: 15px solid var(--color-neon-red);
@@ -37,11 +39,12 @@
             justify-content: space-between;
             align-items: center;
         }
-        .clockUnit{
+
+        .clockUnit {
             /* border:1px solid #999; */
             box-shadow: inset 0 0 10px #00FFFF;
             border-radius: 50%;
-            width: 150px;
+            width: 200px;
             height: 150px;
             display: flex;
             justify-content: center;
@@ -52,16 +55,19 @@
             margin: 10px;
             transition: .2s ease;
         }
-        .clockNumber{
+
+        .clockNumber {
             display: flex;
         }
-        .note{
+
+        .note {
             color: #999;
             position: absolute;
             font-size: 14px;
         }
     </style>
 </head>
+
 <body>
     <div id="container">
         <div class="note">
@@ -106,17 +112,17 @@
 
     function renderClock() {
         let tmp = ms;
-        
-        milisecondBox.innerText = Math.floor(tmp%100).toString().padStart(2, '0');
+
+        milisecondBox.innerText = Math.floor(tmp % 100);
         tmp = tmp / 100;
-        
-        second.innerText = Math.floor(tmp%60).toString().padStart(2,'0');
+
+        second.innerText = Math.floor(tmp % 60).toString().padStart(2, '0');
         tmp = tmp / 60;
 
-        minuteBox.innerText = Math.floor(tmp%60).toString().padStart(2,'0');
+        minuteBox.innerText = Math.floor(tmp % 60).toString().padStart(2, '0');
         tmp = tmp / 60;
 
-        hourBox.innerHTML = Math.floor(tmp).toString().padStart(2,'0');
+        hourBox.innerHTML = Math.floor(tmp).toString().padStart(2, '0');
     }
 
     let ascClock
@@ -137,6 +143,9 @@
 
     document.addEventListener("dblclick", () => {
         ms = 0;
+        renderClock();
+        clearInterval(ascClock);
     })
 </script>
+
 </html>

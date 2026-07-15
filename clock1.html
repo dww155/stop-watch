@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Đồng hồ bấm giờ</title>
+    <style>
+        * {
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #000;
+            font-family: Arial, sans-serif;
+        }
+
+        .stopwatch {
+            text-align: center;
+            color: #fff;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .time-box {
+            display: flex;
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        .unit {
+            background: #000;
+            text-align: center;
+            width: 60px;
+        }
+
+        .unit-ms {
+            font-size: 32px;
+            align-self: flex-end;
+            padding-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="stopwatch" id="stopwatch">
+        <div class="time-box">
+            <div class="unit">
+                <div id="hours">00</div>
+            </div>
+
+            <div class="unit">
+                <div id="minutes">00</div>
+            </div>
+
+            <div class="unit">
+                <div id="seconds">00</div>
+            </div>
+
+            <div class="unit unit-ms">
+                <div id="ms">00</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let startTime = 0;
+        let elapsedTime = 0;
+        let timer = null;
+        let running = false;
+
+        const hoursEl = document.getElementById("hours");
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+        const msEl = document.getElementById("ms");
+        const stopwatch = document.getElementById("stopwatch");
+
+        function update() {
+            elapsedTime = Date.now() - startTime;
+
+            const ms = Math.floor((elapsedTime % 1000) / 10); // 00–99
+            const totalSeconds = Math.floor(elapsedTime / 1000);
+            const seconds = totalSeconds % 60;
+            const minutes = Math.floor(totalSeconds / 60) % 60;
+            const hours = Math.floor(totalSeconds / 3600);
+
+            hoursEl.textContent = String(hours).padStart(2, "0");
+            minutesEl.textContent = String(minutes).padStart(2, "0");
+            secondsEl.textContent = String(seconds).padStart(2, "0");
+            msEl.textContent = String(ms).padStart(2, "0");
+        }
+
+        stopwatch.addEventListener("click", () => {
+            if (!running) {
+                startTime = Date.now() - elapsedTime;
+                timer = setInterval(update, 10);
+                running = true;
+            } else {
+                clearInterval(timer);
+                running = false;
+            }
+        });
+
+        stopwatch.addEventListener("dblclick", () => {
+            clearInterval(timer);
+            running = false;
+            elapsedTime = 0;
+
+            hoursEl.textContent = "00";
+            minutesEl.textContent = "00";
+            secondsEl.textContent = "00";
+            msEl.textContent = "00";
+        });
+    </script>
+
+</body>
+
+</html>
